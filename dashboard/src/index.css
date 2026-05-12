@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark (default) theme — RGB triplets so Tailwind's alpha utilities work. */
+:root {
+  --color-bg: 15 23 42;        /* #0f172a */
+  --color-surface: 30 41 59;   /* #1e293b */
+  --color-border: 51 65 85;    /* #334155 */
+  --color-text: 241 245 249;   /* #f1f5f9 */
+  --color-muted: 148 163 184;  /* #94a3b8 */
+}
+
+/* Light theme — applied by adding the `light` class to <html>. */
+html.light {
+  --color-bg: 248 250 252;     /* #f8fafc */
+  --color-surface: 255 255 255;/* #ffffff */
+  --color-border: 226 232 240; /* #e2e8f0 */
+  --color-text: 15 23 42;      /* #0f172a */
+  --color-muted: 100 116 139;  /* #64748b */
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100vh;
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-text));
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Smooth theme transitions on anything that paints color. */
+*,
+*::before,
+*::after {
+  transition: background-color 300ms ease, color 300ms ease,
+    border-color 300ms ease, fill 300ms ease, stroke 300ms ease;
+}
+
+/* Custom scrollbar picks up theme automatically. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--color-bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-muted));
+}

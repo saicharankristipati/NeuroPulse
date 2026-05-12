@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm create *)",
+      "Read(//c/Program Files/**)",
+      "Bash(cmd //c \"where npm\")",
+      "Read(//c/Program Files \\(x86\\)/**)",
+      "Read(//c/Users/Sai Charan/AppData/Roaming/**)",
+      "Read(//c/Users/Sai Charan/AppData/Local/Programs/**)",
+      "Read(//c/ProgramData/chocolatey/lib/**)",
+      "Bash(cmd //c \"where node && where npm && node --version && npm --version\")",
+      "Bash(cmd //c \"dir C:\\\\\\\\Progra~1\\\\\\\\nodejs 2>nul\")",
+      "Bash(export PATH=\"/c/Program Files/nodejs:$PATH\")",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(npm run *)",
+      "Bash(mvn clean *)",
+      "Bash(mvn -q -o clean compile)",
+      "Bash(mvn -q -o compile)"
+    ]
+  }
+}

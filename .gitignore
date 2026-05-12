@@ -1,0 +1,35 @@
+# Local properties with secrets — DO NOT COMMIT
+application-local.properties
+.env
+.env.local
+
+# Build artifacts
+target/
+dist/
+build/
+*.class
+*.jar
+
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Maven
+.m2/
+mvn-dependency-tree.txt
+
+# Vite
+.vite/
+
+# Logs
+*.log
+logs/
