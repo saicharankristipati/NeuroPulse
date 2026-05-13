@@ -20,4 +20,4 @@ Write-Host ""
 Write-Host "Starting Spring Boot..." -ForegroundColor Cyan
 Write-Host ""
 
-mvn spring-boot:run
+mvn spring-boot:run "-Dspring-boot.run.jvmArguments=-Djava.net.preferIPv4Stack=true"
