@@ -3,6 +3,7 @@ package com.lastmile.service;
 import com.lastmile.domain.CheckIn;
 import com.lastmile.domain.Direction;
 import com.lastmile.domain.Message;
+import com.lastmile.domain.Mood;
 import com.lastmile.domain.Notification;
 import com.lastmile.domain.Patient;
 import com.lastmile.domain.RiskLevel;
@@ -92,6 +93,30 @@ public class CheckInOrchestrator {
                 .detectedLanguage(detectedLanguage)
                 .build();
         messageRepository.save(inboundMessage);
+
+        // Special trigger: "Good morning Maya" → rich morning check-in
+        if (isGoodMorningTrigger(originalBody)) {
+            String morningReply = buildMorningMessage(patient.getName());
+            checkInRepository.save(CheckIn.builder()
+                    .patient(patient)
+                    .mood(Mood.OKAY)
+                    .riskLevel(RiskLevel.LOW)
+                    .emergencyFlag(false)
+                    .flags("")
+                    .rawMessage(originalBody)
+                    .aiReply(morningReply)
+                    .build());
+            String sid = twilioService.sendWhatsApp(normalizedPhone, morningReply);
+            messageRepository.save(Message.builder()
+                    .patient(patient)
+                    .direction(Direction.OUT)
+                    .body(morningReply)
+                    .twilioSid(sid)
+                    .detectedLanguage("en")
+                    .build());
+            log.info("Good morning trigger fired for {}", patient.getName());
+            return;
+        }
 
         List<CheckIn> recent = checkInRepository.findRecentByPatient(
                 patient.getId(), PageRequest.of(0, 5));
@@ -301,6 +326,26 @@ public class CheckInOrchestrator {
                 || s.equals("good morning") || s.equals("good evening") || s.equals("good afternoon")
                 || s.equals("namaste") || s.equals("namaskar") || s.equals("hola")
                 || s.equals("yo") || s.equals("howdy");
+    }
+
+    private static boolean isGoodMorningTrigger(String body) {
+        if (body == null) return false;
+        return body.trim().equalsIgnoreCase("good morning maya");
+    }
+
+    private static String buildMorningMessage(String patientName) {
+        String first = patientName != null ? patientName.split(" ")[0] : "there";
+        return "Good morning " + first + "! 🌟\n\n"
+                + "Hope you slept well last night.\n\n"
+                + "Today's focus:\n"
+                + "🧠 Memory exercise — 15 mins\n"
+                + "🏃 Gentle walk — 20 mins\n"
+                + "Also, don't forget to take your medicine! 💊\n\n"
+                + "How are you feeling right now?\n"
+                + "Reply with:\n"
+                + "1️⃣ Great 😊\n"
+                + "2️⃣ Okay 🙂\n"
+                + "3️⃣ Not so good 😔";
     }
 
     private String formatWithButtons(String aiReply, String buttonType) {

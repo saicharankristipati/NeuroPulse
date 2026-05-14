@@ -8,7 +8,7 @@ import DashboardStats from "../components/DashboardStats";
 import LiveIndicator from "../components/LiveIndicator";
 import { api } from "../api";
 
-const REFRESH_MS = 30000;
+const REFRESH_MS = 5000;
 
 export default function HomePage() {
   const [patients, setPatients] = useState([]);
