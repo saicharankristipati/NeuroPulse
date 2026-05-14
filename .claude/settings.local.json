@@ -17,7 +17,8 @@
       "Bash(npm run *)",
       "Bash(mvn clean *)",
       "Bash(mvn -q -o clean compile)",
-      "Bash(mvn -q -o compile)"
+      "Bash(mvn -q -o compile)",
+      "Bash(git config *)"
     ]
   }
 }
