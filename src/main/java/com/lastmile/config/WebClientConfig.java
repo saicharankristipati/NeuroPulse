@@ -1,5 +1,6 @@
 package com.lastmile.config;
 
+import io.netty.resolver.DefaultAddressResolverGroup;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -18,6 +19,7 @@ public class WebClientConfig {
     @Bean
     public WebClient geminiWebClient(@Value("${gemini.base-url}") String baseUrl) {
         HttpClient httpClient = HttpClient.create()
+                .resolver(DefaultAddressResolverGroup.INSTANCE)
                 .responseTimeout(Duration.ofSeconds(30));
 
         return WebClient.builder()
@@ -30,6 +32,7 @@ public class WebClientConfig {
     @Bean
     public WebClient groqWebClient() {
         HttpClient httpClient = HttpClient.create()
+                .resolver(DefaultAddressResolverGroup.INSTANCE)
                 .responseTimeout(Duration.ofSeconds(30));
 
         return WebClient.builder()
@@ -43,6 +46,7 @@ public class WebClientConfig {
     public WebClient twilioWebClient(@Value("${twilio.account.sid}") String accountSid,
                                       @Value("${twilio.auth.token}") String authToken) {
         HttpClient httpClient = HttpClient.create()
+                .resolver(DefaultAddressResolverGroup.INSTANCE)
                 .responseTimeout(Duration.ofSeconds(30));
 
         String basicAuth = Base64.getEncoder().encodeToString((accountSid + ":" + authToken).getBytes());

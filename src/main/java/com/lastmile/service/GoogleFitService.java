@@ -9,11 +9,14 @@ import com.lastmile.repository.ActivityRepository;
 import com.lastmile.repository.GoogleFitTokenRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import io.netty.resolver.DefaultAddressResolverGroup;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
+import org.springframework.http.client.reactive.ReactorClientHttpConnector;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.springframework.web.reactive.function.client.WebClientResponseException;
+import reactor.netty.http.client.HttpClient;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -70,7 +73,10 @@ public class GoogleFitService {
         this.clientSecret = clientSecret;
         this.redirectUri = redirectUri;
         this.fitBaseUrl = fitBaseUrl;
-        this.webClient = WebClient.builder().build();
+        this.webClient = WebClient.builder()
+                .clientConnector(new ReactorClientHttpConnector(
+                        HttpClient.create().resolver(DefaultAddressResolverGroup.INSTANCE)))
+                .build();
         if (clientId == null || clientId.isBlank()) {
             log.warn("google.client.id not set — Google Fit OAuth will fail");
         }

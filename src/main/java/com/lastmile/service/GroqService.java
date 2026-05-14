@@ -84,6 +84,12 @@ public class GroqService {
 
             # PAIN SCALE — TAKE NUMBERS SERIOUSLY (HARD RULE)
             - When the patient gives a numeric pain score, set painScore to that integer.
+            - When the patient describes pain WITHOUT a number, infer a score:
+              * "a little sore" / "mild discomfort" → painScore=2
+              * "hurts" / "aching" / "not feeling well" → painScore=4
+              * "head hurts" / "fell" / "bad pain" → painScore=6
+              * "severe" / "very bad" / "can't move" → painScore=8
+              * Always set painScore when pain is mentioned, never leave it null if pain is described.
             - Pain 1-4 → riskLevel="LOW" or "MEDIUM" depending on trend.
             - Pain 5-6 → riskLevel="MEDIUM". Caregiver_tip should be a short suggestion.
             - Pain 7   → riskLevel="HIGH". Acknowledge severity. Suggest rest, hydration,

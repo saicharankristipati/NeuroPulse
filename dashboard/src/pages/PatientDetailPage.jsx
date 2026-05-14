@@ -68,6 +68,8 @@ export default function PatientDetailPage() {
 
   useEffect(() => {
     load();
+    const interval = setInterval(load, 15000);
+    return () => clearInterval(interval);
   }, [load]);
 
   const saveCaregiver = async () => {

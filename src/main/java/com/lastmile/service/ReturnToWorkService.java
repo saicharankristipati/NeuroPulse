@@ -2,6 +2,7 @@ package com.lastmile.service;
 
 import com.lastmile.domain.CheckIn;
 import com.lastmile.domain.Mood;
+import com.lastmile.domain.RiskLevel;
 import com.lastmile.dto.ReturnToWorkScoreDto;
 import org.springframework.stereotype.Service;
 
@@ -62,11 +63,20 @@ public class ReturnToWorkService {
         int score = 10;
         for (CheckIn c : recent) {
             if (c.getPainScore() != null) {
-                if (c.getPainScore() > 7) score -= 3;
-                else if (c.getPainScore() > 5) score -= 1;
+                if (c.getPainScore() >= 8) score -= 4;
+                else if (c.getPainScore() >= 6) score -= 2;
+                else if (c.getPainScore() >= 4) score -= 1;
             }
-            if (c.getFlags() != null && c.getFlags().toLowerCase().contains("fall")) {
+            String flags = c.getFlags() != null ? c.getFlags().toLowerCase() : "";
+            String raw = c.getRawMessage() != null ? c.getRawMessage().toLowerCase() : "";
+            if (flags.contains("fall") || raw.contains("fell") || raw.contains("fall") || raw.contains("fallen")) {
                 score -= 5;
+            }
+            if (flags.contains("headache") || raw.contains("head hurts") || raw.contains("headache") || raw.contains("head pain")) {
+                score -= 3;
+            }
+            if (RiskLevel.HIGH == c.getRiskLevel()) {
+                score -= 2;
             }
         }
         return clamp(score);
